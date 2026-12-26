@@ -1,0 +1,51 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ai-cloudflare-toolkit"
+version = "0.1.0"
+description = "Cloudflare CLI and package for AI-agent use: DNS, firewall events, HSTS, origin pull, Tunnel, Access and API token checks."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "ai-cloudflare-toolkit authors" }]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Internet",
+    "Topic :: Security",
+]
+requires-python = ">=3.13"
+dependencies = []
+
+[project.optional-dependencies]
+keyring = ["keyring>=25"]
+dev = [
+    "pytest>=8",
+    "pyright>=1.1",
+    "ruff>=0.9",
+]
+
+[project.scripts]
+cft = "cloudflare_toolkit.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cloudflare_toolkit"]
+
+[tool.pyright]
+pythonVersion = "3.13"
+typeCheckingMode = "strict"
+include = ["src", "tests"]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "S", "ANN"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106"]

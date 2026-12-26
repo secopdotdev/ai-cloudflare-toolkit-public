@@ -1,0 +1,4 @@
+# Cloudflare-specific Caddy plugins.
+# Add these lines to your full plugins.txt before running xcaddy build.
+github.com/caddy-dns/cloudflare
+github.com/WeidiDeng/caddy-cloudflare-ip

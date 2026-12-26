@@ -1,0 +1,24 @@
+.env
+*.token
+*.key
+*.pem
+*.pyc
+__pycache__/
+.venv/
+dist/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+*.tmp
+# what the firewall recipes and examples write: visitor IP addresses and the cursor
+firewall-out/
+events.log
+state.json
+state.json.*
+.claude/*
+# the one tracked skill
+!.claude/skills/
+.claude/skills/*
+!.claude/skills/cloudflare-toolkit/
+.claude/skills/cloudflare-toolkit/*
+!.claude/skills/cloudflare-toolkit/SKILL.md

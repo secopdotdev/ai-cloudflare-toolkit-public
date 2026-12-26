@@ -1,0 +1,27 @@
+# Allow connections only from Cloudflare's edge, plus an optional operator address.
+#
+# The edge ranges are shared: this admits every Cloudflare customer, who can point their own
+# zone at this origin. It must be paired with authenticated origin pulls with a certificate
+# of your own (and a host check).
+#
+# remote_ip is the address of the connecting peer. client_ip is not used: behind
+# trusted_proxies it is the visitor's address, so it would block every visitor.
+#
+# Environment, read when Caddy loads the config:
+#   CLOUDFLARE_IP_RANGES  space-separated CIDRs, IPv4 and IPv6, from
+#                         https://www.cloudflare.com/ips/. `cft ip freshness` says when
+#                         that list differs from its own saved copy; it does not read
+#                         this variable, so update it yourself. Unset or empty: every
+#                         request that does not match EXTRA_ALLOWED_IP gets 403.
+#   EXTRA_ALLOWED_IP      optional IP or CIDR, e.g. an office uplink.
+#
+# Put `import cloudflare-allowlist` before any `handle` block in the site: only the first
+# matching `handle` runs. Caddy also sorts a `handle` or `handle_path` that has a path
+# ahead of this one wherever the import is; if the site has one, wrap the import and
+# those blocks in `route { }`, which keeps the written order.
+(cloudflare-allowlist) {
+    @not_cloudflare not remote_ip {$CLOUDFLARE_IP_RANGES} {$EXTRA_ALLOWED_IP}
+    handle @not_cloudflare {
+        respond "Forbidden" 403
+    }
+}
